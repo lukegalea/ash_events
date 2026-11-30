@@ -11,6 +11,8 @@ defmodule AshEvents.EventLogs do
       define :replay_events, action: :replay
     end
 
+    resource AshEvents.Test.SeededWidget
+
     resource AshEvents.EventLogs.EventLogUuidV7 do
       define :replay_events_uuidv7, action: :replay
     end
