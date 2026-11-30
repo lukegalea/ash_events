@@ -73,14 +73,19 @@ defmodule AshEvents.Events do
   }
 
   use Spark.Dsl.Extension,
-    transformers: [AshEvents.Events.Transformers.WrapActions],
+    transformers: [
+      # Builds `seeder` actions and registers them in `ignore_actions`; must run
+      # before WrapActions reads that list.
+      AshEvents.Events.Transformers.AddSeedActions,
+      AshEvents.Events.Transformers.WrapActions
+    ],
     verifiers: [
       AshEvents.Events.Verifiers.VerifyEventLog,
       AshEvents.Events.Verifiers.VerifyActions,
       AshEvents.Events.Verifiers.VerifyTimestamps,
       AshEvents.Events.Verifiers.VerifyReplayNonInputAttributeChanges
     ],
-    sections: [@events]
+    sections: [@events, AshEvents.Events.Seeder.section()]
 end
 
 defmodule AshEvents.Events.Info do
@@ -89,5 +94,5 @@ defmodule AshEvents.Events.Info do
   """
   use Spark.InfoGenerator,
     extension: AshEvents.Events,
-    sections: [:events]
+    sections: [:events, :seeder]
 end
