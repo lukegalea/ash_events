@@ -27,9 +27,9 @@ defmodule AshEvents.SeederTest do
   end
 
   test "bulk! upserts rows and writes no event-log entries" do
-    AshEvents.Events.Seeder.bulk!(SeededWidget, @inputs, authorize?: false)
+    AshEvents.Events.Seeder.bulk!(@inputs, SeededWidget, authorize?: false)
 
-    AshEvents.Events.Seeder.bulk!(SeededWidget, [%{key: "alpha", label: "re-seeded"}],
+    AshEvents.Events.Seeder.bulk!([%{key: "alpha", label: "re-seeded"}], SeededWidget,
       authorize?: false
     )
 

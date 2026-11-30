@@ -43,7 +43,7 @@ defmodule AshEvents.Events.Seeder do
   argument order, the `:domain`, and error-carrying defaults):
 
   ```
-  AshEvents.Events.Seeder.bulk!(MyResource, inputs, actor: actor)
+  AshEvents.Events.Seeder.bulk!(inputs, MyResource, actor: actor)
   ```
 
   The seed path is for machine-only writes. A person's create still goes
@@ -126,7 +126,7 @@ defmodule AshEvents.Events.Seeder do
   naming itself. Additional `opts` are passed through to `Ash.bulk_create!`
   (`actor`, `tenant`, `authorize?`, …).
   """
-  def bulk!(resource, inputs, opts \\ []) do
+  def bulk!(inputs, resource, opts \\ []) do
     action = action_name!(resource)
 
     opts =
